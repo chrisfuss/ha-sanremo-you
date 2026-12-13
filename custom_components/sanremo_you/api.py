@@ -483,6 +483,14 @@ class SanremoYouApi:
         except (aiohttp.ClientError, asyncio.TimeoutError):
             return False
 
+    async def stop_shot_mode(self, mode_str: str) -> bool:
+        """Stop a shot by its action name (p1, p2, p3 or man)."""
+        try:
+            result = await self._get(f"{API_PATH_ACTION_PREFIX}/{mode_str}/stop")
+            return result.get("result", False) if result else False
+        except (aiohttp.ClientError, asyncio.TimeoutError):
+            return False
+
     # ── New REST API: Doses ──
 
     async def get_doses(self) -> dict[str, int] | None:

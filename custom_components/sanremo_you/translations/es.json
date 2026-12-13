@@ -49,13 +49,38 @@
       "ip_address": { "name": "Dirección IP" },
       "mac_address": { "name": "Dirección MAC" },
       "firmware_version": { "name": "Versión de firmware" },
-      "free_memory": { "name": "Memoria libre" }
+      "free_memory": { "name": "Memoria libre" },
+      "last_shot": { "name": "Último café" },
+      "last_shot_duration": { "name": "Duración del último café" },
+      "last_shot_volume": { "name": "Volumen del último café" },
+      "last_shot_peak_pressure": { "name": "Presión máxima del último café" },
+      "last_shot_weight": { "name": "Peso del último café" },
+      "shots_since_backflush": { "name": "Cafés desde el retrolavado" },
+      "shots_since_descale": { "name": "Cafés desde la descalcificación" },
+      "youmod_power_version": { "name": "Firmware de potencia YOUmod" },
+      "youmod_display_version": { "name": "Firmware de pantalla YOUmod" },
+      "youmod_target_weight": { "name": "Peso objetivo" },
+      "youmod_dose_weight": { "name": "Dosis de café" },
+      "scalerunner_weight": { "name": "Peso de la báscula" },
+      "scalerunner_flow": { "name": "Flujo de la báscula" },
+      "scalerunner_target_weight": { "name": "Peso objetivo de la báscula" },
+      "scalerunner_last_weight": { "name": "Peso del último café (báscula)" },
+      "scalerunner_last_overshoot": { "name": "Último exceso de la báscula" },
+      "scalerunner_scale_name": { "name": "Nombre de la báscula" },
+      "scalerunner_version": { "name": "Versión de ScaleRunner" }
     },
     "binary_sensor": {
       "water_tank": { "name": "Depósito de agua" },
       "scale_connection": { "name": "Balanza conectada" },
       "websocket_connected": { "name": "WebSocket conectado" },
-      "ota_available": { "name": "Actualización disponible" }
+      "ota_available": { "name": "Actualización disponible" },
+      "ready": { "name": "Lista para preparar" },
+      "shot_active": { "name": "Café en curso" },
+      "youmod": { "name": "Firmware YOUmod" },
+      "backflush_due": { "name": "Retrolavado pendiente" },
+      "descale_due": { "name": "Descalcificación pendiente" },
+      "scalerunner_connected": { "name": "Báscula ScaleRunner conectada" },
+      "scalerunner_bbw": { "name": "Brew-by-Weight activado" }
     },
     "switch": {
       "power": { "name": "Encendido/Apagado" },
@@ -80,7 +105,9 @@
       "dose_key1": { "name": "Ajuste Dosis 1" },
       "dose_key2": { "name": "Ajuste Dosis 2" },
       "dose_key3": { "name": "Ajuste Dosis 3" },
-      "dose_tea": { "name": "Ajuste Dosis Té" }
+      "dose_tea": { "name": "Ajuste Dosis Té" },
+      "backflush_interval": { "name": "Intervalo de retrolavado" },
+      "descale_interval": { "name": "Intervalo de descalcificación" }
     },
     "time": {
       "scheduler_slot_1_start": { "name": "Franja 1 Hora de inicio" },
@@ -102,7 +129,20 @@
       "start_shot_p2": { "name": "Iniciar Perfil 2" },
       "start_shot_p3": { "name": "Iniciar Perfil 3" },
       "start_shot_manual": { "name": "Iniciar Manual" },
-      "stop_shot": { "name": "Detener extracción" }
+      "stop_shot": { "name": "Detener extracción" },
+      "reset_backflush": { "name": "Reiniciar contador de retrolavado" },
+      "reset_descale": { "name": "Reiniciar contador de descalcificación" }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Puente de báscula ScaleRunner",
+        "description": "Opcional: dirección del puente YOUmod ScaleRunner (por ejemplo youmod-ota.local). Dejar vacío para desactivar.",
+        "data": {
+          "scalerunner_host": "Dirección de ScaleRunner"
+        }
+      }
     }
   }
 }

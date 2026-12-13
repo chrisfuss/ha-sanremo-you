@@ -49,13 +49,38 @@
       "ip_address": { "name": "Adresse IP" },
       "mac_address": { "name": "Adresse MAC" },
       "firmware_version": { "name": "Version du firmware" },
-      "free_memory": { "name": "Mémoire libre" }
+      "free_memory": { "name": "Mémoire libre" },
+      "last_shot": { "name": "Dernière extraction" },
+      "last_shot_duration": { "name": "Durée de la dernière extraction" },
+      "last_shot_volume": { "name": "Volume de la dernière extraction" },
+      "last_shot_peak_pressure": { "name": "Pression maximale de la dernière extraction" },
+      "last_shot_weight": { "name": "Poids de la dernière extraction" },
+      "shots_since_backflush": { "name": "Extractions depuis le rétrolavage" },
+      "shots_since_descale": { "name": "Extractions depuis le détartrage" },
+      "youmod_power_version": { "name": "Firmware puissance YOUmod" },
+      "youmod_display_version": { "name": "Firmware écran YOUmod" },
+      "youmod_target_weight": { "name": "Poids cible" },
+      "youmod_dose_weight": { "name": "Dose de café" },
+      "scalerunner_weight": { "name": "Poids de la balance" },
+      "scalerunner_flow": { "name": "Débit de la balance" },
+      "scalerunner_target_weight": { "name": "Poids cible de la balance" },
+      "scalerunner_last_weight": { "name": "Poids de la dernière extraction (balance)" },
+      "scalerunner_last_overshoot": { "name": "Dernier dépassement de la balance" },
+      "scalerunner_scale_name": { "name": "Nom de la balance" },
+      "scalerunner_version": { "name": "Version de ScaleRunner" }
     },
     "binary_sensor": {
       "water_tank": { "name": "Réservoir d'eau" },
       "scale_connection": { "name": "Balance connectée" },
       "websocket_connected": { "name": "WebSocket connecté" },
-      "ota_available": { "name": "Mise à jour disponible" }
+      "ota_available": { "name": "Mise à jour disponible" },
+      "ready": { "name": "Prête à extraire" },
+      "shot_active": { "name": "Extraction en cours" },
+      "youmod": { "name": "Firmware YOUmod" },
+      "backflush_due": { "name": "Rétrolavage à faire" },
+      "descale_due": { "name": "Détartrage à faire" },
+      "scalerunner_connected": { "name": "Balance ScaleRunner connectée" },
+      "scalerunner_bbw": { "name": "Brew-by-Weight activé" }
     },
     "switch": {
       "power": { "name": "Marche/Arrêt" },
@@ -80,7 +105,9 @@
       "dose_key1": { "name": "Réglage Dose 1" },
       "dose_key2": { "name": "Réglage Dose 2" },
       "dose_key3": { "name": "Réglage Dose 3" },
-      "dose_tea": { "name": "Réglage Dose Thé" }
+      "dose_tea": { "name": "Réglage Dose Thé" },
+      "backflush_interval": { "name": "Intervalle de rétrolavage" },
+      "descale_interval": { "name": "Intervalle de détartrage" }
     },
     "time": {
       "scheduler_slot_1_start": { "name": "Créneau 1 Heure de début" },
@@ -102,7 +129,20 @@
       "start_shot_p2": { "name": "Démarrer Profil 2" },
       "start_shot_p3": { "name": "Démarrer Profil 3" },
       "start_shot_manual": { "name": "Démarrer Manuel" },
-      "stop_shot": { "name": "Arrêter l'extraction" }
+      "stop_shot": { "name": "Arrêter l'extraction" },
+      "reset_backflush": { "name": "Réinitialiser le compteur de rétrolavage" },
+      "reset_descale": { "name": "Réinitialiser le compteur de détartrage" }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Passerelle de balance ScaleRunner",
+        "description": "Facultatif : adresse de la passerelle YOUmod ScaleRunner (par exemple youmod-ota.local). Laisser vide pour désactiver.",
+        "data": {
+          "scalerunner_host": "Adresse de ScaleRunner"
+        }
+      }
     }
   }
 }

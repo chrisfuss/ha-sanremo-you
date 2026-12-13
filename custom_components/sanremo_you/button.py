@@ -12,11 +12,12 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import (
     DOMAIN,
-    GROUP_STATUS_IDLE,
     GROUP_STATUS_MANUAL,
     GROUP_STATUS_P1,
     GROUP_STATUS_P2,
     GROUP_STATUS_P3,
+    MAINTENANCE_BACKFLUSH,
+    MAINTENANCE_DESCALE,
     SHOT_MODE_MAP,
 )
 from .coordinator import SanremoYouCoordinator
@@ -39,6 +40,12 @@ async def async_setup_entry(
         SanremoYouStartShotButton(coordinator, entry.entry_id, GROUP_STATUS_P3),
         SanremoYouStartShotButton(coordinator, entry.entry_id, GROUP_STATUS_MANUAL),
         SanremoYouStopShotButton(coordinator, entry.entry_id),
+        SanremoYouMaintenanceResetButton(
+            coordinator, entry.entry_id, MAINTENANCE_BACKFLUSH
+        ),
+        SanremoYouMaintenanceResetButton(
+            coordinator, entry.entry_id, MAINTENANCE_DESCALE
+        ),
     ])
 
 
@@ -121,13 +128,32 @@ class SanremoYouStopShotButton(SanremoYouEntity, ButtonEntity):
 
     async def async_press(self) -> None:
         """Stop the currently running shot."""
-        group_status = self.coordinator.data.group_status
-        if group_status == GROUP_STATUS_IDLE:
+        if not self.coordinator.shot_active:
             _LOGGER.debug("No shot running, nothing to stop")
             return
 
-        success = await self.coordinator.api.stop_shot(group_status)
-        if success:
-            _LOGGER.debug("Stopped shot (group_status=%d)", group_status)
+        if await self.coordinator.async_stop_shot():
+            _LOGGER.debug("Stopped shot")
         else:
-            _LOGGER.warning("Failed to stop shot (group_status=%d)", group_status)
+            _LOGGER.warning("Failed to stop shot")
+
+
+class SanremoYouMaintenanceResetButton(SanremoYouEntity, ButtonEntity):
+    """Button to mark a maintenance task (backflush, descale) as done."""
+
+    _attr_icon = "mdi:restore"
+
+    def __init__(
+        self, coordinator: SanremoYouCoordinator, entry_id: str, kind: str
+    ) -> None:
+        """Initialize the reset button."""
+        super().__init__(coordinator, entry_id)
+        self._kind = kind
+        key = f"reset_{kind}"
+        self._attr_unique_id = f"{entry_id}_{key}"
+        self._attr_translation_key = key
+        self._object_id_key = key
+
+    async def async_press(self) -> None:
+        """Restart the counter from the current shot total."""
+        self.coordinator.async_reset_maintenance(self._kind)

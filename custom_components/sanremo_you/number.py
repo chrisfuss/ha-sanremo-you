@@ -16,10 +16,11 @@ from homeassistant.components.number import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfPressure, UnitOfTemperature
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .api import SanremoYouApi, SanremoYouData
-from .const import DOMAIN
+from .const import DOMAIN, MAINTENANCE_BACKFLUSH, MAINTENANCE_DESCALE
 from .coordinator import SanremoYouCoordinator
 from .entity import SanremoYouEntity
 
@@ -129,10 +130,15 @@ async def async_setup_entry(
 ) -> None:
     """Set up number entities."""
     coordinator: SanremoYouCoordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities(
+    entities: list[NumberEntity] = [
         SanremoYouNumber(coordinator, entry.entry_id, description)
         for description in NUMBER_DESCRIPTIONS
+    ]
+    entities.extend(
+        SanremoYouMaintenanceIntervalNumber(coordinator, entry.entry_id, kind)
+        for kind in (MAINTENANCE_BACKFLUSH, MAINTENANCE_DESCALE)
     )
+    async_add_entities(entities)
 
 
 class SanremoYouNumber(SanremoYouEntity, NumberEntity):
@@ -153,12 +159,32 @@ class SanremoYouNumber(SanremoYouEntity, NumberEntity):
         self._object_id_key = description.key
 
     @property
+    def _is_youmod_channel(self) -> bool:
+        """Return True if YOUmod has taken over this value.
+
+        YOUmod firmware uses the tea dose register as a data channel, so it
+        no longer holds a tea dose and must not be written to.
+        """
+        return (
+            self.entity_description.key == "dose_tea"
+            and self.coordinator.youmod.detected
+        )
+
+    @property
+    def available(self) -> bool:
+        """Return False for the tea dose while YOUmod is using it."""
+        return super().available and not self._is_youmod_channel
+
+    @property
     def native_value(self) -> float:
         """Return the current setpoint value."""
         return self.entity_description.value_fn(self.coordinator.data)
 
     async def async_set_native_value(self, value: float) -> None:
         """Set the setpoint value."""
+        if self._is_youmod_channel:
+            _LOGGER.warning("Tea dose is used by YOUmod and cannot be changed")
+            return
         success = await self.entity_description.set_fn(self.coordinator.api, value)
         if success:
             _LOGGER.debug(
@@ -169,3 +195,34 @@ class SanremoYouNumber(SanremoYouEntity, NumberEntity):
             _LOGGER.warning(
                 "Failed to set %s to %s", self.entity_description.key, value
             )
+
+
+class SanremoYouMaintenanceIntervalNumber(SanremoYouEntity, NumberEntity):
+    """Number of shots after which a maintenance reminder turns on."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_native_min_value = 0
+    _attr_native_max_value = 10000
+    _attr_native_step = 1
+    _attr_mode = NumberMode.BOX
+    _attr_icon = "mdi:counter"
+
+    def __init__(
+        self, coordinator: SanremoYouCoordinator, entry_id: str, kind: str
+    ) -> None:
+        """Initialize the interval number."""
+        super().__init__(coordinator, entry_id)
+        self._kind = kind
+        key = f"{kind}_interval"
+        self._attr_unique_id = f"{entry_id}_{key}"
+        self._attr_translation_key = key
+        self._object_id_key = key
+
+    @property
+    def native_value(self) -> float:
+        """Return the reminder interval in shots."""
+        return self.coordinator.maintenance_interval(self._kind)
+
+    async def async_set_native_value(self, value: float) -> None:
+        """Set the reminder interval in shots."""
+        self.coordinator.async_set_maintenance_interval(self._kind, int(value))
