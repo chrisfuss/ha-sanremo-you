@@ -133,6 +133,23 @@ API_PATH_COUNTERS = "/api/counters"
 WS_PORT: Final[int] = 81
 WS_THROTTLE_SECONDS: Final[float] = 1.0
 WS_RECONNECT_SECONDS: Final[int] = 5
+WS_CONNECT_TIMEOUT_SECONDS: Final[int] = 10
+WS_RECEIVE_TIMEOUT_SECONDS: Final[int] = 60
+WS_KEY_STOP: Final[int] = 220  # {"key":220,"id":1,"value":0} stops the shot (YOUmod)
+
+# Shot log
+EVENT_SHOT_FINISHED: Final[str] = "sanremo_you_shot_finished"
+STORAGE_VERSION: Final[int] = 1
+
+# Maintenance reminders (intervals in shots, 0 disables the reminder)
+MAINTENANCE_BACKFLUSH: Final[str] = "backflush"
+MAINTENANCE_DESCALE: Final[str] = "descale"
+DEFAULT_BACKFLUSH_INTERVAL: Final[int] = 50
+DEFAULT_DESCALE_INTERVAL: Final[int] = 1000
+
+# ScaleRunner (YOUmod Bluetooth scale bridge)
+CONF_SCALERUNNER_HOST: Final[str] = "scalerunner_host"
+SCALERUNNER_SCAN_INTERVAL_SECONDS: Final[int] = 2
 
 # Group status values (from WebSocket groupStatus field)
 GROUP_STATUS_IDLE = 0

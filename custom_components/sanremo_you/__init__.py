@@ -10,8 +10,9 @@ from homeassistant.core import CoreState, HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import SanremoYouApi
-from .const import CONF_HOST, DOMAIN
+from .const import CONF_HOST, CONF_SCALERUNNER_HOST, DOMAIN
 from .coordinator import SanremoYouCoordinator
+from .scalerunner import ScaleRunnerCoordinator
 from .frontend import JSModuleRegistration
 
 _LOGGER = logging.getLogger(__name__)
@@ -48,7 +49,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: SanremoYouConfigEntry) -
     session = async_get_clientsession(hass)
     api = SanremoYouApi(entry.data[CONF_HOST], session)
 
-    coordinator = SanremoYouCoordinator(hass, api)
+    coordinator = SanremoYouCoordinator(hass, api, entry.entry_id)
+    await coordinator.async_load()
+
+    # Optional ScaleRunner scale bridge. It may be offline, so do not let
+    # it block or fail the setup of the machine itself.
+    if scalerunner_host := entry.options.get(CONF_SCALERUNNER_HOST, "").strip():
+        coordinator.scalerunner = ScaleRunnerCoordinator(hass, scalerunner_host)
+        await coordinator.scalerunner.async_refresh()
+
     await coordinator.async_config_entry_first_refresh()
 
     # Start WebSocket listener for real-time data (port 81)
@@ -58,7 +67,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: SanremoYouConfigEntry) -
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    entry.async_on_unload(entry.add_update_listener(_async_reload_entry))
     return True
+
+
+async def _async_reload_entry(hass: HomeAssistant, entry: SanremoYouConfigEntry) -> None:
+    """Reload the entry when its options change."""
+    await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: SanremoYouConfigEntry) -> bool:

@@ -49,13 +49,38 @@
       "ip_address": { "name": "IP-Adresse" },
       "mac_address": { "name": "MAC-Adresse" },
       "firmware_version": { "name": "Firmware-Version" },
-      "free_memory": { "name": "Freier Speicher" }
+      "free_memory": { "name": "Freier Speicher" },
+      "last_shot": { "name": "Letzter Bezug" },
+      "last_shot_duration": { "name": "Dauer letzter Bezug" },
+      "last_shot_volume": { "name": "Volumen letzter Bezug" },
+      "last_shot_peak_pressure": { "name": "Spitzendruck letzter Bezug" },
+      "last_shot_weight": { "name": "Gewicht letzter Bezug" },
+      "shots_since_backflush": { "name": "Bezüge seit Rückspülung" },
+      "shots_since_descale": { "name": "Bezüge seit Entkalkung" },
+      "youmod_power_version": { "name": "YOUmod Power-Firmware" },
+      "youmod_display_version": { "name": "YOUmod Display-Firmware" },
+      "youmod_target_weight": { "name": "Brew-by-Weight Zielgewicht" },
+      "youmod_dose_weight": { "name": "Kaffeedosis" },
+      "scalerunner_weight": { "name": "Waagengewicht" },
+      "scalerunner_flow": { "name": "Waagen-Durchfluss" },
+      "scalerunner_target_weight": { "name": "Waagen-Zielgewicht" },
+      "scalerunner_last_weight": { "name": "Waage Gewicht letzter Bezug" },
+      "scalerunner_last_overshoot": { "name": "Waage letzte Überschreitung" },
+      "scalerunner_scale_name": { "name": "Name der Waage" },
+      "scalerunner_version": { "name": "ScaleRunner-Version" }
     },
     "binary_sensor": {
       "water_tank": { "name": "Wassertank" },
       "scale_connection": { "name": "Waage verbunden" },
       "websocket_connected": { "name": "WebSocket verbunden" },
-      "ota_available": { "name": "Firmware-Update verfügbar" }
+      "ota_available": { "name": "Firmware-Update verfügbar" },
+      "ready": { "name": "Bereit zum Brühen" },
+      "shot_active": { "name": "Bezug läuft" },
+      "youmod": { "name": "YOUmod-Firmware" },
+      "backflush_due": { "name": "Rückspülung fällig" },
+      "descale_due": { "name": "Entkalkung fällig" },
+      "scalerunner_connected": { "name": "ScaleRunner Waage verbunden" },
+      "scalerunner_bbw": { "name": "Brew-by-Weight aktiv" }
     },
     "switch": {
       "power": { "name": "Ein/Aus" },
@@ -80,7 +105,9 @@
       "dose_key1": { "name": "Dosis 1 Einstellung" },
       "dose_key2": { "name": "Dosis 2 Einstellung" },
       "dose_key3": { "name": "Dosis 3 Einstellung" },
-      "dose_tea": { "name": "Tee-Dosis Einstellung" }
+      "dose_tea": { "name": "Tee-Dosis Einstellung" },
+      "backflush_interval": { "name": "Rückspül-Intervall" },
+      "descale_interval": { "name": "Entkalkungs-Intervall" }
     },
     "time": {
       "scheduler_slot_1_start": { "name": "Zeitfenster 1 Startzeit" },
@@ -102,7 +129,20 @@
       "start_shot_p2": { "name": "Profil 2 starten" },
       "start_shot_p3": { "name": "Profil 3 starten" },
       "start_shot_manual": { "name": "Manuell starten" },
-      "stop_shot": { "name": "Bezug stoppen" }
+      "stop_shot": { "name": "Bezug stoppen" },
+      "reset_backflush": { "name": "Rückspül-Zähler zurücksetzen" },
+      "reset_descale": { "name": "Entkalkungs-Zähler zurücksetzen" }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ScaleRunner Waagen-Bridge",
+        "description": "Optional: Adresse der YOUmod ScaleRunner-Bridge (zum Beispiel youmod-ota.local). Leer lassen zum Deaktivieren.",
+        "data": {
+          "scalerunner_host": "ScaleRunner-Adresse"
+        }
+      }
     }
   }
 }

@@ -49,13 +49,38 @@
       "ip_address": { "name": "IP Address" },
       "mac_address": { "name": "MAC Address" },
       "firmware_version": { "name": "Firmware Version" },
-      "free_memory": { "name": "Free Memory" }
+      "free_memory": { "name": "Free Memory" },
+      "last_shot": { "name": "Last Shot" },
+      "last_shot_duration": { "name": "Last Shot Duration" },
+      "last_shot_volume": { "name": "Last Shot Volume" },
+      "last_shot_peak_pressure": { "name": "Last Shot Peak Pressure" },
+      "last_shot_weight": { "name": "Last Shot Weight" },
+      "shots_since_backflush": { "name": "Shots Since Backflush" },
+      "shots_since_descale": { "name": "Shots Since Descale" },
+      "youmod_power_version": { "name": "YOUmod Power Firmware" },
+      "youmod_display_version": { "name": "YOUmod Display Firmware" },
+      "youmod_target_weight": { "name": "Brew-by-Weight Target" },
+      "youmod_dose_weight": { "name": "Coffee Dose" },
+      "scalerunner_weight": { "name": "Scale Weight" },
+      "scalerunner_flow": { "name": "Scale Flow" },
+      "scalerunner_target_weight": { "name": "Scale Target Weight" },
+      "scalerunner_last_weight": { "name": "Scale Last Shot Weight" },
+      "scalerunner_last_overshoot": { "name": "Scale Last Overshoot" },
+      "scalerunner_scale_name": { "name": "Scale Name" },
+      "scalerunner_version": { "name": "ScaleRunner Version" }
     },
     "binary_sensor": {
       "water_tank": { "name": "Water Tank" },
       "scale_connection": { "name": "Scale Connected" },
       "websocket_connected": { "name": "WebSocket Connected" },
-      "ota_available": { "name": "Firmware Update Available" }
+      "ota_available": { "name": "Firmware Update Available" },
+      "ready": { "name": "Ready to Brew" },
+      "shot_active": { "name": "Shot in Progress" },
+      "youmod": { "name": "YOUmod Firmware" },
+      "backflush_due": { "name": "Backflush Due" },
+      "descale_due": { "name": "Descale Due" },
+      "scalerunner_connected": { "name": "ScaleRunner Scale Connected" },
+      "scalerunner_bbw": { "name": "Brew-by-Weight Enabled" }
     },
     "switch": {
       "power": { "name": "Power" },
@@ -80,7 +105,9 @@
       "dose_key1": { "name": "Dose 1 Setting" },
       "dose_key2": { "name": "Dose 2 Setting" },
       "dose_key3": { "name": "Dose 3 Setting" },
-      "dose_tea": { "name": "Tea Dose Setting" }
+      "dose_tea": { "name": "Tea Dose Setting" },
+      "backflush_interval": { "name": "Backflush Interval" },
+      "descale_interval": { "name": "Descale Interval" }
     },
     "time": {
       "scheduler_slot_1_start": { "name": "Slot 1 Start Time" },
@@ -102,7 +129,20 @@
       "start_shot_p2": { "name": "Start Profile 2" },
       "start_shot_p3": { "name": "Start Profile 3" },
       "start_shot_manual": { "name": "Start Manual" },
-      "stop_shot": { "name": "Stop Shot" }
+      "stop_shot": { "name": "Stop Shot" },
+      "reset_backflush": { "name": "Reset Backflush Counter" },
+      "reset_descale": { "name": "Reset Descale Counter" }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ScaleRunner scale bridge",
+        "description": "Optional: address of the YOUmod ScaleRunner bridge (for example youmod-ota.local). Leave empty to disable.",
+        "data": {
+          "scalerunner_host": "ScaleRunner address"
+        }
+      }
     }
   }
 }

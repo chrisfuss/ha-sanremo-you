@@ -48,6 +48,39 @@ The integration includes a built-in Lovelace card that mirrors the look and feel
 - **Custom Lovelace card** - Built-in dashboard card with full machine control and status display
 - **Local polling** - No cloud dependency, communicates directly with the machine on your LAN
 
+## Shot Log, Readiness and Maintenance
+
+- **Shot log**: every finished shot fires a `sanremo_you_shot_finished` event (duration, volume, peak and average pressure, peak flow, temperatures, weight when a scale is connected, and a `flush` flag for anything shorter than 5 seconds). The `Last Shot` sensors keep the most recent real shot.
+- **Ready to Brew**: a binary sensor that turns on once the machine is on, the coffee boiler is within 1 °C of its setpoint and the group is within 3 °C of it. Use it to trigger a notification after warm-up.
+- **Maintenance reminders**: `Shots Since Backflush` and `Shots Since Descale` count from the machine's total shot counter. Each has a reset button, an interval (default 50 and 1000 shots, 0 disables) and a `Due` binary sensor.
+
+Example notification:
+
+```yaml
+automation:
+  - alias: Coffee machine ready
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.sanremo_you_ready
+        to: "on"
+    actions:
+      - action: notify.notify
+        data:
+          message: The Sanremo YOU is ready to brew.
+```
+
+## YOUmod Custom Firmware
+
+Machines running [YOUmod](https://github.com/heytchap/YOUmod) are detected automatically:
+
+- YOUmod uses the tea dose register as a data channel, so the `Tea Dose` number becomes unavailable instead of offering a setting that would disturb the firmware.
+- The power and display firmware revisions, the brew-by-weight target and the coffee dose are exposed as sensors as the firmware reports them.
+- The stop button uses the WebSocket stop command, which also stops shots started from the display.
+
+### ScaleRunner
+
+If you use the YOUmod ScaleRunner scale bridge, open the integration's **Configure** dialog and enter its address (for example `youmod-ota.local`). This adds live scale weight, flow, target weight, last shot weight and connection sensors.
+
 ## Installation
 
 ### HACS (Recommended)
